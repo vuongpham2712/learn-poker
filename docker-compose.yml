@@ -1,0 +1,24 @@
+# MySQL cho learn_poker — chạy: docker compose up -d
+# Dữ liệu lưu trong volume `poker_mysql_data` (không mất khi container dừng).
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: learn_poker_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw
+      MYSQL_DATABASE: poker
+      MYSQL_USER: poker
+      MYSQL_PASSWORD: poker
+    ports:
+      - "3306:3306"
+    volumes:
+      - poker_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ppoker"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  poker_mysql_data:

@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "learn-poker"
+version = "0.1.0"
+description = "Học cách chơi poker bằng code: hand evaluator, equity calculator, game engine, bot"
+requires-python = ">=3.11"
+dependencies = ["PyMySQL>=1.1"]  # chỉ cần khi lưu kết quả mô phỏng vào MySQL.
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+poker = "poker.cli:main"
+
+[tool.setuptools]
+packages = ["poker"]
